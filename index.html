@@ -184,7 +184,52 @@ button{cursor:pointer}
 .pinfo .pill .brush{font-size:20px}
 
 /* ---------- locker ---------- */
-#locker{position:fixed;top:86px;right:36px;bottom:20px;width:350px;max-width:calc(100% - 32px);padding:18px 20px;display:flex;flex-direction:column;gap:11px;overflow-y:auto}
+#locker{position:fixed;top:86px;left:32px;bottom:20px;width:min(640px,54vw);max-width:calc(100% - 32px);padding:18px 22px;display:flex;flex-direction:column;gap:10px;overflow:hidden;background:linear-gradient(160deg,rgba(18,42,104,.9),rgba(10,18,46,.92));border-color:rgba(120,170,255,.25)}
+.fnl-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.fnl-top .lk-bal{margin:0;padding:6px 12px;border-radius:20px;background:rgba(0,0,0,.25)}
+#fnl-slots,#fnl-pick{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:2px 4px 6px 2px;display:flex;flex-direction:column;gap:8px}
+#fnl-slots[hidden],#fnl-pick[hidden]{display:none}
+#fnl-slots .cap{margin-top:4px;color:rgba(255,255,255,.65)}
+.fnl-row{display:grid;grid-template-columns:repeat(6,1fr);gap:9px}
+.fnl-slot{position:relative;display:flex;flex-direction:column;gap:5px;padding:0;border:0;background:none;color:#fff;cursor:pointer;text-align:left}
+.fnl-slot .lab{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.fnl-tile{position:relative;display:block;aspect-ratio:1;border-radius:6px;overflow:hidden;border:2px solid rgba(255,255,255,.15);transition:transform .15s,border-color .15s,box-shadow .15s}
+.fnl-tile img{position:absolute;inset:4%;width:92%;height:92%;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
+.fnl-tile .nm{position:absolute;left:0;right:0;bottom:0;padding:14px 6px 5px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;line-height:1.15;background:linear-gradient(transparent,rgba(0,0,0,.6));text-shadow:0 1px 3px rgba(0,0,0,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fnl-tile::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.07) 0 10px,transparent 10px 22px);pointer-events:none}
+.fnl-tile .none{position:absolute;inset:30%;border:4px solid rgba(255,255,255,.55);border-radius:50%}
+.fnl-tile .none::after{content:"";position:absolute;left:50%;top:-10%;bottom:-10%;width:4px;margin-left:-2px;background:rgba(255,255,255,.55);transform:rotate(45deg)}
+.fnl-slot:hover .fnl-tile,.fnl-slot:focus-visible .fnl-tile,.fnl-card:hover .fnl-tile,.fnl-card:focus-visible .fnl-tile{transform:scale(1.04);border-color:#ffe94d;box-shadow:0 0 0 2px rgba(255,233,77,.35),0 10px 20px rgba(0,0,0,.35)}
+.fnl-card[aria-selected=true] .fnl-tile{border-color:#ffe94d;box-shadow:0 0 0 3px #ffe94d}
+.fnl-card .eq{position:absolute;top:5px;right:5px;z-index:2;padding:2px 6px;border-radius:4px;background:#ffe94d;color:#141517;font-size:9px;font-weight:900;letter-spacing:.1em}
+.rb-common{background:radial-gradient(circle at 50% 38%,#c4ccd6,#66717d 75%)}
+.rb-uncommon{background:radial-gradient(circle at 50% 38%,#9be95a,#2c7a12 75%)}
+.rb-rare{background:radial-gradient(circle at 50% 38%,#6fd0ff,#1a57ad 75%)}
+.rb-epic{background:radial-gradient(circle at 50% 38%,#dc8bff,#561a92 75%)}
+.rb-legendary{background:radial-gradient(circle at 50% 38%,#ffc06a,#b04d16 75%)}
+.fnl-ph{display:flex;align-items:center;gap:12px}
+.fnl-ph b{font-size:26px}
+.fnl-back{display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.2);color:#fff;font:800 12px "DM Sans",sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.fnl-count{margin-left:auto;font-size:12px;font-weight:700;color:rgba(255,255,255,.6)}
+.fnl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.fnl-card{position:relative;padding:0;border:0;background:none;color:#fff;cursor:pointer}
+.fnl-more{display:flex;align-items:center;justify-content:center;aspect-ratio:1;border-radius:6px;border:2px dashed rgba(255,255,255,.3);background:rgba(0,0,0,.15);color:rgba(255,255,255,.8);font:800 11px "DM Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;text-align:center;padding:8px;cursor:pointer}
+.fnl-more:hover{border-color:#ffe94d;color:#fff}
+.fnl-info{padding:12px 14px;border-radius:10px;background:rgba(0,0,0,.25);display:flex;flex-direction:column;gap:6px}
+.fnl-info h3{margin:0;font-size:30px;line-height:1}
+.fnl-info p{margin:0;font-size:13px;line-height:1.45;color:rgba(255,255,255,.75)}
+.it-rarity.r-common b{background:#7c8793}
+#fnl-styles .cap{display:block;margin:8px 0 4px;color:rgba(255,255,255,.65)}
+.fnl-loads{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.fnl-load{display:flex;flex-direction:column;gap:6px;padding:10px;border-radius:8px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.12)}
+.fnl-load b{font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.fnl-load small{font-size:11px;color:rgba(255,255,255,.55);min-height:28px}
+.fnl-load div{display:flex;gap:6px}
+.fnl-load button{flex:1;padding:6px;border-radius:6px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;font:800 10px "DM Sans",sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.fnl-load button.pri{background:#ffe94d;border-color:#ffe94d;color:#141517}
+.fnl-load button:disabled{opacity:.35;cursor:default}
+.fnl-foot{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.fnl-foot .pill{margin:0;min-width:180px}
 #locker h2{font-size:40px;line-height:1}
 .opt{display:flex;flex-direction:column;gap:8px}
 #replay{position:fixed;left:50%;top:22px;transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:12px;padding:10px 16px;border-radius:12px;background:rgba(10,11,14,.6);color:#fff;font-size:13px;font-weight:700;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
@@ -341,7 +386,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
   .topnav .tab{font-size:15px}
   .lob-col{left:16px;width:auto;right:16px}
   .foot{display:none}
-  #locker{top:auto;height:52%;left:12px;right:12px;bottom:12px;width:auto;max-width:none}
+  #locker{top:auto;height:56%;left:12px;right:12px;bottom:12px;width:auto;max-width:none}
   .plist{left:16px;top:80px}
   .ptag{min-width:0}
   .pinfo{left:16px;right:16px;bottom:16px;width:auto}
@@ -945,28 +990,27 @@ body.cur-hide,body.cur-hide *{cursor:none!important}
 </div>
 
 <!-- LOCKER -->
-<aside id="locker" class="panel" hidden aria-label="Locker">
-  <span class="cap">Customize your rider</span>
-  <h2 class="brush">Locker</h2>
-  <div class="lk-bal"><svg class="flk" width="22" height="22" aria-hidden="true"><use href="#flake-coin"/></svg><b id="lk-flk">0</b><span>Flakes · colours with a price unlock with Flakes</span></div>
+<aside id="locker" class="panel fnl" hidden aria-label="Locker">
+  <div class="fnl-top"><h2 class="brush">Locker</h2>
+    <div class="lk-bal"><svg class="flk" width="20" height="20" aria-hidden="true"><use href="#flake-coin"/></svg><b id="lk-flk">0</b></div></div>
   <p class="lk-msg" id="lk-msg" role="status"></p>
-  <div class="opt"><span class="cap">Ride on</span><div class="segs" id="lk-gear"></div></div>
-  <div class="opt"><span class="cap">Headwear</span><div class="segs wrap" id="lk-head"></div><p class="lk-note" id="lk-head-note" hidden>Hidden while the Storm Anorak hood is up.</p></div>
-  <div class="opt"><span class="cap">Top</span><div class="segs wrap" id="lk-top"></div></div>
-  <div class="opt"><span class="cap">Pants</span><div class="segs wrap" id="lk-legs"></div></div>
-  <div class="opt"><span class="cap">Headwear colour</span><div class="swatches" id="lk-headC"></div></div>
-  <div class="opt"><span class="cap">Top colour</span><div class="swatches" id="lk-jacket"></div></div>
-  <div class="opt"><span class="cap">Accent colour <i class="lk-sub">stripes, yoke, undershirt</i></span><div class="swatches" id="lk-stripe"></div></div>
-  <div class="opt"><span class="cap">Pants colour</span><div class="swatches" id="lk-pants"></div></div>
-  <div class="opt"><span class="cap" id="lk-skis-l">Skis</span><div class="swatches" id="lk-skis"></div></div>
-  <div class="opt"><span class="cap">Goggle strap</span><div class="swatches" id="lk-gog"></div></div>
-  <div class="opt"><span class="cap">Goggles</span><div class="segs wrap" id="lk-eyes"></div></div>
-  <div class="opt"><span class="cap">Boots</span><div class="segs wrap" id="lk-boots"></div></div>
-  <div class="opt"><span class="cap">Back bling</span><div class="segs wrap" id="lk-back"></div></div>
-  <div class="opt"><span class="cap">Wrap</span><div class="segs wrap" id="lk-wrap"></div></div>
-
-  <p class="hint-s">Drag on your rider to turn them around.</p>
-  <button type="button" class="pill" id="lk-done"><span class="brush">Done</span><span class="arrow">↗</span></button>
+  <div id="fnl-slots">
+    <span class="cap">Character</span><div class="fnl-row" id="fnl-char"></div>
+    <span class="cap">Gear</span><div class="fnl-row" id="fnl-gearrow"></div>
+    <span class="cap">Loadouts</span><div class="fnl-loads" id="fnl-loads"></div>
+  </div>
+  <div id="fnl-pick" hidden>
+    <div class="fnl-ph"><button type="button" class="fnl-back" id="fnl-back">‹ Back <span class="kb">ESC</span></button><b class="brush" id="fnl-pick-t">Headwear</b><span class="fnl-count" id="fnl-count"></span></div>
+    <div class="fnl-grid" id="fnl-grid" role="listbox"></div>
+    <div class="fnl-info" id="fnl-info">
+      <div class="it-rarity" id="fnl-rar"><b id="fnl-rar-n">Common</b><span id="fnl-rar-t">Headwear</span></div>
+      <h3 class="brush" id="fnl-name">Helmet</h3>
+      <p id="fnl-desc"></p>
+      <p class="lk-note" id="lk-head-note" hidden>Hidden while the Storm Anorak hood is up.</p>
+      <div id="fnl-styles"></div>
+    </div>
+  </div>
+  <div class="fnl-foot"><span class="hint-s">Drag on your rider to turn them around.</span><button type="button" class="pill" id="lk-done"><span class="brush">Done</span><span class="arrow">↗</span></button></div>
 </aside>
 
 <!-- HUD -->
@@ -4351,27 +4395,87 @@ function swatchRow(id,key){
         if(buyArm!==tag){buyArm=tag;clearTimeout(buyTimer);box.querySelectorAll(".sw").forEach(function(x){x.classList.remove("confirm")});b.classList.add("confirm");lkMsg("Unlock "+nm+" for "+fmt(price)+" Flakes? Tap it again to buy.");buyTimer=setTimeout(function(){buyArm=null;b.classList.remove("confirm");lkMsg("")},6000);return}
         buyArm=null;save.flakes-=price;save.owned=save.owned||{};save.owned[tag]=1;lkMsg("Unlocked "+nm+"!");
       }
-      save.kit[key]=i;persist();Cloud.push();applyKit();flakesUI();swatchRow(id,key);
+      save.kit[key]=i;persist();Cloud.push();applyKit();flakesUI();swatchRow(id,key);if(lkSlot&&state==="locker")lkGrid();
     });box.appendChild(b)});
   box.classList.toggle("has-prem",anyPrem);
 }
 var GEARS=[["ski","Skis"],["board","Snowboard"]];
-function buildLocker(){
-  var gb=$("#lk-gear");gb.innerHTML="";
-  GEARS.forEach(function(g){var b=document.createElement("button");b.type="button";b.textContent=g[1];b.setAttribute("aria-pressed",save.kit.gear===g[0]);b.addEventListener("click",function(){save.kit.gear=g[0];persist();applyKit();gb.querySelectorAll("button").forEach(function(x,j){x.setAttribute("aria-pressed",GEARS[j][0]===g[0])})});gb.appendChild(b)});
-  var hb=$("#lk-head");hb.innerHTML="";
-  var HO=HEADS.concat(typeof GEAR==="undefined"?[]:GEAR.filter(function(g){return g.slot==="head"&&gOwned(g.id)}).map(function(g){return [g.id,g.name]}));
-  HO.forEach(function(h){var b=document.createElement("button");b.type="button";b.textContent=h[1];b.setAttribute("aria-pressed",save.kit.head===h[0]);b.addEventListener("click",function(){save.kit.head=h[0];persist();applyKit();hb.querySelectorAll("button").forEach(function(x,j){x.setAttribute("aria-pressed",HO[j][0]===h[0])})});hb.appendChild(b)});
-  if(typeof GEAR!=="undefined"){gearRow("#lk-top","top","puffer","Puffer");gearRow("#lk-legs","legs","none","Snow pants");gearRow("#lk-eyes","eyes","none","Classic");gearRow("#lk-boots","boots","none","Classic");gearRow("#lk-back","back");gearRow("#lk-wrap","wrap")}
-  ["headC","jacket","stripe","pants","skis","gog"].forEach(function(kk){swatchRow("#lk-"+kk,kk)});
+/* ---- locker, Fortnite style: slot tiles -> pick from what you own -> styles ---- */
+var LSLOTS=[
+  {k:"head",n:"Headwear",row:"char",def:function(){return HEADS},st:[["headC","Colour"]]},
+  {k:"top",n:"Top",row:"char",def:function(){return [["puffer","Puffer Jacket"]]},st:[["jacket","Colour"],["stripe","Accent · stripes, yoke, undershirt"]]},
+  {k:"legs",n:"Pants",row:"char",def:function(){return [["none","Snow Pants"]]},st:[["pants","Colour"]]},
+  {k:"eyes",n:"Goggles",row:"char",def:function(){return [["none","Classic Goggles"]]},st:[["gog","Strap colour"]]},
+  {k:"boots",n:"Boots",row:"char",def:function(){return [["none","Classic Boots"]]}},
+  {k:"back",n:"Back Bling",row:"char",def:function(){return [["none","None"]]}},
+  {k:"gear",n:"Ride",row:"gear",def:function(){return GEARS},st:[["skis","Colour"]]},
+  {k:"wrap",n:"Wrap",row:"gear",def:function(){return [["none","None"]]}}
+];
+var DEFDESC={helmet:"A proper lid. Never out of style.",beanie:"A warm knit beanie.",pom:"A beanie with a bobble on top.",puffer:"The classic puffer, with a stripe across the chest.",ski:"Two planks and a lot of freedom.",board:"One plank, sideways. Rides switch just as well."};
+var lkSlot=null,lkSel=null;
+function lkCur(sl){var v=save.kit[sl.k];if(v===undefined||v===null||v==="")v=sl.def()[0][0];return v}
+function lkItems(sl){
+  var out=sl.def().map(function(d){return {id:d[0],name:d[1],rar:"common",desc:DEFDESC[d[0]]||(d[0]==="none"?"Nothing equipped here.":"Standard issue. Comes with every rider."),def:true}});
+  GEAR.forEach(function(g){if(g.slot===sl.k&&gOwned(g.id))out.push({id:g.id,name:g.name,rar:rarityOf(g.price,false),desc:g.desc||"",g:g,set:g.set&&SBY[g.set]?SBY[g.set].name:""})});
+  return out;
 }
+// a 3D icon for anything in a slot, default items included
+function lkThumb(sl,it,w,h,img){
+  if(it.id==="none"&&(sl.k==="back"||sl.k==="wrap")){img.replaceWith(Object.assign(document.createElement("i"),{className:"none"}));return}
+  if(it.g&&(sl.k==="back"||sl.k==="wrap")){thumbFor({g:it.g},w,h,img);return}
+  var kit={};kit[sl.k]=it.id;var close=sl.k==="head"||sl.k==="eyes"?true:sl.k==="boots"||sl.k==="gear"?"feet":sl.k==="top"?"torso":sl.k==="legs"?"legs":false;
+  var key=JSON.stringify(["lk",sl.k,it.id,w,h,save.kit.gear,save.kit.headC,save.kit.jacket,save.kit.stripe,save.kit.pants,save.kit.skis,save.kit.gog,save.kit.wrap]);
+  var done=function(){img.src=thumbCache[key]};
+  if(thumbCache[key]){done();return}
+  thumbQ.push({fn:function(){return renderThumb(kit,w,h,close)},key:key,img:img,done:done});pumpThumbs();
+}
+function lkTile(sl,it,w){
+  var t=document.createElement("span");t.className="fnl-tile rb-"+it.rar;var img=document.createElement("img");img.alt="";t.appendChild(img);
+  var nm=document.createElement("span");nm.className="nm";nm.textContent=it.name;t.appendChild(nm);lkThumb(sl,it,w,w,img);return t;
+}
+function buildLocker(){
+  var rows={char:$("#fnl-char"),gear:$("#fnl-gearrow")};if(!rows.char||typeof GEAR==="undefined"||!GEAR)return;rows.char.textContent="";rows.gear.textContent="";
+  LSLOTS.forEach(function(sl){
+    var cur=lkCur(sl),it=lkItems(sl).filter(function(x){return x.id===cur})[0]||lkItems(sl)[0];
+    var b=document.createElement("button");b.type="button";b.className="fnl-slot";b.setAttribute("aria-label",sl.n+": "+it.name);
+    var lab=document.createElement("span");lab.className="lab";lab.textContent=sl.n;b.appendChild(lab);b.appendChild(lkTile(sl,it,112));
+    b.addEventListener("click",function(){lkOpen(sl);sfx("click")});rows[sl.row].appendChild(b);
+  });
+  lkLoads();
+}
+function lkOpen(sl){lkSlot=sl;lkSel=lkCur(sl);$("#fnl-slots").hidden=true;$("#fnl-pick").hidden=false;$("#fnl-pick-t").textContent=sl.n;lkGrid();lkInfo();var f=$("#fnl-grid").querySelector("[aria-selected=true]");if(f)f.focus({preventScroll:false})}
+function lkBack(){lkSlot=null;$("#fnl-pick").hidden=true;$("#fnl-slots").hidden=false;buildLocker();var f=$("#fnl-char button");if(f)f.focus()}
+function lkGrid(){
+  var sl=lkSlot,grid=$("#fnl-grid");grid.textContent="";var items=lkItems(sl),cur=lkCur(sl);
+  $("#fnl-count").textContent=items.length+" owned";
+  items.forEach(function(it){var b=document.createElement("button");b.type="button";b.className="fnl-card";b.setAttribute("role","option");b.setAttribute("aria-selected",it.id===lkSel);b.setAttribute("aria-label",it.name);
+    b.appendChild(lkTile(sl,it,96));if(it.id===cur){var e=document.createElement("span");e.className="eq";e.textContent="EQUIPPED";b.appendChild(e)}
+    b.addEventListener("click",function(){lkSel=it.id;save.kit[sl.k]=it.id;persist();applyKit();sfx("click");lkGrid();lkInfo()});grid.appendChild(b)});
+  if(sl.k!=="gear"){var m=document.createElement("button");m.type="button";m.className="fnl-more";m.textContent="Get more in the Item Shop ↗";m.addEventListener("click",function(){openShop()});grid.appendChild(m)}
+}
+function lkInfo(){
+  var sl=lkSlot,it=lkItems(sl).filter(function(x){return x.id===lkSel})[0]||lkItems(sl)[0];
+  $("#fnl-rar").className="it-rarity r-"+it.rar;$("#fnl-rar-n").textContent=it.rar;$("#fnl-rar-t").textContent=sl.n+(it.set?" · "+it.set+" set":"");
+  $("#fnl-name").textContent=it.name;$("#fnl-desc").textContent=it.desc;
+  var hn=$("#lk-head-note");if(hn)hn.hidden=!(sl.k==="head"&&save.kit.top==="anorak");
+  var box=$("#fnl-styles");box.textContent="";
+  (sl.st||[]).forEach(function(st){var c=document.createElement("span");c.className="cap";c.textContent="Style · "+(st[0]==="skis"&&save.kit.gear==="board"?"Board colour":st[1]);box.appendChild(c);
+    var sw=document.createElement("div");sw.className="swatches";sw.id="lk-"+st[0];box.appendChild(sw);swatchRow("#lk-"+st[0],st[0])});
+}
+// loadouts: save what you're wearing to a slot and put it back on in one click
+function lkLoads(){
+  var box=$("#fnl-loads");if(!box)return;box.textContent="";save.loads=save.loads||[null,null,null];
+  save.loads.forEach(function(L,i){var c=document.createElement("div");c.className="fnl-load";var b=document.createElement("b");b.textContent="Loadout "+(i+1);c.appendChild(b);
+    var sm=document.createElement("small");sm.textContent=L?[L.top==="puffer"||!L.top?"Puffer":(GBY[L.top]||{}).name,(GBY[L.head]||{}).name||(HEADS.filter(function(h){return h[0]===L.head})[0]||[0,""])[1],L.gear==="board"?"Board":"Skis"].filter(Boolean).join(" · "):"Empty";c.appendChild(sm);
+    var row=document.createElement("div"),eq=document.createElement("button"),sv=document.createElement("button");eq.type=sv.type="button";eq.className="pri";eq.textContent="Equip";eq.disabled=!L;sv.textContent=L?"Save":"Save here";
+    eq.addEventListener("click",function(){var k=Object.assign({},save.loads[i]);Object.keys(k).forEach(function(key){var v=k[key];if(typeof v==="string"&&v!=="none"&&GBY[v]&&!gOwned(v))delete k[key];if(typeof v==="number"&&PRICE[key]&&PRICE[key][v]&&!owns(key,v))delete k[key]});Object.assign(save.kit,k);persist();applyKit();buildLocker();lkMsg("Loadout "+(i+1)+" equipped.");sfx("click")});
+    var armT=0;sv.addEventListener("click",function(){if(save.loads[i]&&!sv.dataset.arm){sv.dataset.arm=1;sv.textContent="Overwrite?";clearTimeout(armT);armT=setTimeout(function(){delete sv.dataset.arm;sv.textContent="Save"},3000);return}save.loads[i]=Object.assign({},save.kit);persist();lkLoads();lkMsg("Saved to loadout "+(i+1)+".");sfx("click")});
+    row.appendChild(eq);row.appendChild(sv);c.appendChild(row);box.appendChild(c)});
+}
+$("#fnl-back").addEventListener("click",lkBack);
 buildLocker();
-function gearRow(sel,slot,def,defL){var el=$(sel);el.innerHTML="";def=def||"none";
-  var opts=[[def,defL||"None"]].concat(GEAR.filter(function(g){return g.slot===slot&&gOwned(g.id)}).map(function(g){return [g.id,g.name]}));
-  opts.forEach(function(o){var b=document.createElement("button");b.type="button";b.textContent=o[1];b.setAttribute("aria-pressed",(save.kit[slot]||def)===o[0]);
-    b.addEventListener("click",function(){save.kit[slot]=o[0];persist();applyKit();gearRow(sel,slot,def,defL)});el.appendChild(b)});
-  if(opts.length===1){var g=document.createElement("button");g.type="button";g.className="lk-get";g.textContent="Get some in the Shop ↗";g.addEventListener("click",function(){openShop()});el.appendChild(g)}}
-function openLocker(){setState("locker");lkMsg("");flakesUI();var lk=$("#locker");lk.scrollTop=0;lk.querySelector(".segs button").focus({preventScroll:true})}
+function gearRow(){}
+function openLocker(){setState("locker");lkMsg("");flakesUI();lkSlot=null;$("#fnl-pick").hidden=true;$("#fnl-slots").hidden=false;buildLocker();$("#fnl-slots").scrollTop=0;var f=$("#fnl-char button");if(f)f.focus({preventScroll:true})}
 $("#lk-done").addEventListener("click",function(){setState("lobby")});
 canvas.addEventListener("pointerdown",function(e){if(state==="locker"){drag=e.clientX;canvas.setPointerCapture(e.pointerId)}});
 canvas.addEventListener("pointermove",function(e){if(state==="locker"&&drag!==null){lockYaw+=(e.clientX-drag)*0.01;drag=e.clientX}});
@@ -4482,8 +4586,8 @@ function renderThumb(kit,w,h,close){
   gearTick(pv.r,0.3,9,false);
   rider=r0;save.kit=k0;applyKit();pv.dirty=true;
   pv.r.root.updateMatrixWorld(true);
-  var hp=new THREE.Vector3();(close==="feet"?pv.r.feet:pv.r.head).getWorldPosition(hp);if(close==="feet"){pv.r.root.getWorldPosition(hp);hp.y+=0.2}
-  var url=snap(pv,w,h,close?function(cam,t){var sz=close==="feet"?0.95:0.42,d=Math.max(sz/t,sz/(t*(w/h)));if(close==="feet"){cam.position.set(hp.x+d*0.2,hp.y+d*0.35,hp.z+d*0.95);cam.lookAt(hp);return}cam.position.set(hp.x-d*0.32,hp.y+0.04,hp.z+d*0.95);cam.lookAt(hp.x,hp.y+0.02,hp.z)}:function(cam,t){var d=Math.max(2.05/t,1.16/(t*(w/h)));cam.position.set(d*0.15,1.15,d);cam.lookAt(0,0.9,0)});
+  var hp=new THREE.Vector3();(close==="feet"?pv.r.feet:pv.r.head).getWorldPosition(hp);if(close==="feet"){pv.r.root.getWorldPosition(hp);hp.y+=0.2}if(close==="torso"||close==="legs"){pv.r.root.getWorldPosition(hp);hp.y+=close==="torso"?1.12:0.6}
+  var url=snap(pv,w,h,close?function(cam,t){var sz=close==="feet"?0.95:close==="torso"?0.9:close==="legs"?1.05:0.42,d=Math.max(sz/t,sz/(t*(w/h)));if(close==="torso"||close==="legs"){cam.position.set(hp.x-d*0.34,hp.y+d*0.12,hp.z+d*0.94);cam.lookAt(hp);return}if(close==="feet"){cam.position.set(hp.x+d*0.2,hp.y+d*0.35,hp.z+d*0.95);cam.lookAt(hp);return}cam.position.set(hp.x-d*0.32,hp.y+0.04,hp.z+d*0.95);cam.lookAt(hp.x,hp.y+0.02,hp.z)}:function(cam,t){var d=Math.max(2.05/t,1.16/(t*(w/h)));cam.position.set(d*0.15,1.15,d);cam.lookAt(0,0.9,0)});
   return url;
 }
 // one piece of gear on its own, like an item icon
@@ -4511,7 +4615,7 @@ function thumbFor(it,w,h,img){
   thumbQ.push({it:it,w:w,h:h,img:img,key:key,done:done});pumpThumbs();
 }
 function pumpThumbs(){if(thumbBusy||!thumbQ.length)return;thumbBusy=true;setTimeout(function(){var j=thumbQ.shift();
-  try{var ji=itemInfo(j.it);thumbCache[j.key]=thumbCache[j.key]||(j.it.set||j.it.g.slot==="top"||j.it.g.slot==="legs"||j.it.g.slot==="eyes"||j.it.g.slot==="boots"||j.it.g.id==="trapper"||j.it.g.id==="trapper2"?renderThumb(Object.assign({},ji.look,ji.kit,!j.it.set&&j.it.g.slot==="boots"?{gear:"board"}:{}),j.w,j.h,!j.it.set&&(j.it.g.slot==="boots"?"feet":(j.it.g.slot==="eyes"||j.it.g.id==="trapper"||j.it.g.id==="trapper2"))):renderItemThumb(j.it.g,j.w,j.h))}catch(e){console.warn(e)}
+  try{if(j.fn){thumbCache[j.key]=thumbCache[j.key]||j.fn();throw 0}var ji=itemInfo(j.it);thumbCache[j.key]=thumbCache[j.key]||(j.it.set||j.it.g.slot==="top"||j.it.g.slot==="legs"||j.it.g.slot==="eyes"||j.it.g.slot==="boots"||j.it.g.id==="trapper"||j.it.g.id==="trapper2"?renderThumb(Object.assign({},ji.look,ji.kit,!j.it.set&&j.it.g.slot==="boots"?{gear:"board"}:{}),j.w,j.h,!j.it.set&&(j.it.g.slot==="boots"?"feet":(j.it.g.slot==="eyes"||j.it.g.id==="trapper"||j.it.g.id==="trapper2"))):renderItemThumb(j.it.g,j.w,j.h))}catch(e){if(e!==0)console.warn(e)}
   if(thumbCache[j.key])j.done();
   thumbBusy=false;pumpThumbs()},16)}
 // ---- shop page ----
@@ -4765,7 +4869,7 @@ function globalKey(c,e){
     else if(c==="ArrowDown"){selectPark((parkIdx+1)%PARKS.length)}
     else if(c==="ArrowUp"){selectPark((parkIdx+PARKS.length-1)%PARKS.length)}
   }
-  else if(state==="locker"){if(c==="Escape")openMenu()}
+  else if(state==="locker"){if(c==="Escape"){if(lkSlot)lkBack();else setState("lobby")}}
   else if(state==="news"){if(c==="Escape")setState("lobby")}
   else if(state==="shop"){if(c==="Escape")setState("lobby")}
   else if(state==="leaders"){if(c==="Escape")setState("lobby")}
@@ -4815,7 +4919,7 @@ function loop(now){
     rider.root.position.copy(lp);
     if(isL){if(drag===null)lockYaw+=dt*0.25}else lockYaw=lerp(lockYaw,0.15+Math.sin(performance.now()*0.00035)*0.18,0.03);
     rider.pivot.quaternion.setFromAxisAngle(YAX,lockYaw);PC0.dt=dt;poseRider(0,"hold");gearTick(rider,dt,0,false);
-    var crew=state==="lobby"&&typeof MP!=="undefined"&&MP.pid&&MP.count()>1,ox=wideL?(isL?1.05:(crew?0.1:-0.62)):0,cw=new THREE.Vector3(lp.x+ox,lp.y+(crew?1.45:1.2),lp.z+(isL?5.3:(crew?7.4:4.3)));
+    var crew=state==="lobby"&&typeof MP!=="undefined"&&MP.pid&&MP.count()>1,ox=wideL?(isL?-1.32:(crew?0.1:-0.62)):0,cw=new THREE.Vector3(lp.x+ox,lp.y+(crew?1.45:1.2),lp.z+(isL?5.3:(crew?7.4:4.3)));
     if(snapCam){camera.position.copy(cw);snapCam=false}else camera.position.lerp(cw,1-Math.exp(-3.5*dt));
     var drift=Math.sin(performance.now()*0.00025)*0.06;
     camLook.lerp(new THREE.Vector3(lp.x+ox+drift,lp.y+(wideL?0.98:0.55),lp.z),1-Math.exp(-4*dt));camera.lookAt(camLook);
