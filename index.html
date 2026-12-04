@@ -650,6 +650,7 @@ button.glass:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.3)}
 .ld-list li.g2{background:linear-gradient(90deg,rgba(217,221,226,.18),rgba(255,255,255,.04))}.ld-list li.g2 i{color:#e3e6ea}
 .ld-list li.g3{background:linear-gradient(90deg,rgba(232,161,92,.2),rgba(255,255,255,.04))}.ld-list li.g3 i{color:#e8a15c}
 .ld-list li.me{outline:2px solid #7fd0ff;background:rgba(127,208,255,.16)}
+.ld-list li.ld-age span{display:flex;flex-direction:column;align-items:flex-end;line-height:1.15}.ld-list li.ld-age em{font-style:normal}.ld-list li.ld-age small{font-size:11px;font-weight:700;color:rgba(255,255,255,.5);letter-spacing:.02em}
 .ld-list .ld-msg{display:block;grid-column:1/-1;text-align:center;color:rgba(255,255,255,.6);font-size:14px;padding:18px 8px}
 .ld-me{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;color:rgba(255,255,255,.75);min-height:20px}
 .ld-me button{border:0;border-radius:8px;padding:7px 12px;background:#ff6a3d;color:#fff;font:inherit;font-size:12px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
@@ -1027,6 +1028,19 @@ small.role-leader{color:#ffd54a!important;font-weight:800}small.role-co{color:#8
   .frpanel,#chat{top:92px}.cr-scroll{padding-top:102px}#mp-toasts{top:100px}
 }
 @media (min-width:761px) and (max-height:860px){.lob-col{top:98px}}
+
+/* spread spare height evenly between the lobby cards (instead of one big gap above the game-mode card) */
+.lob-col{justify-content:space-between}.lob-col .mode2{margin-top:0}
+.lob-col>*{max-width:100%}
+/* lobby cards tighten step by step (set in script) until the whole column fits the screen height */
+.lob-col.lc1{gap:8px}.lc1 .pass-main{padding:10px 12px 9px 14px;gap:2px}.lc1 .pass-label{margin-top:2px}.lc1 .pass-foot{margin-top:3px;gap:4px}.lc1 .pass-stub{padding:9px 0 7px}.lc1 .pass-stub .code{height:42px}
+.lc1 .quests{padding:10px 10px 8px;gap:6px}.lc1 .q-list{gap:5px}.lc1 .q{padding:7px 10px 8px;gap:3px 10px}.lc1 .q-foot{display:none}
+.lc1.lob-col .mode2{padding:12px 14px 12px}.lc1 .m-big{font-size:40px;margin-top:3px}.lc1 .mode2 p{margin:0 0 10px;font-size:12.5px}.lc1 .dropin{padding:11px 12px 11px 16px;font-size:18px}
+.lob-col.lc2{gap:7px}.lc2 .pass-label{display:none}.lc2 .pass input{font-size:20px}.lc2 .pass-xp{margin:1px 0 4px}.lc2 .tm{width:14px;height:14px}.lc2 .trails{gap:6px}
+.lc2 .q-t small{display:inline;margin:0 6px 0 0}.lc2 .q{padding:6px 10px 7px}.lc2 .q-bar i{height:5px}
+.lc2 .m-big{font-size:34px}.lc2 .mode2 p{display:none}.lc2 .m-cap{margin-bottom:6px}
+.lob-col.lc3 .quests{flex-shrink:1;min-height:96px}.lc3 .q-list{overflow-y:auto;min-height:0;scrollbar-width:thin;padding-right:2px}
+@media (min-width:761px) and (max-height:820px){.topnav{top:22px}.lob-col{top:86px !important;bottom:14px}}
 </style>
 </head>
 <body>
@@ -4304,6 +4318,14 @@ function trkEmit(rb,x,z,lx,lz,w,k){
   var pts=[[x-lx*hw,z-lz*hw],[x,z],[x+lx*hw,z+lz*hw]];
   for(var q=0;q<3;q++){var px=pts[q][0],pz=pts[q][1];p[o+q*3]=px;p[o+q*3+1]=H(px,pz)+0.025;p[o+q*3+2]=pz}
   rb.k[i]=rb.on?k:0;rb.on=true;rb.head=(i+1)%N;rb.dirty=true;rb.g.attributes.position.needsUpdate=true;
+  // shade the new piece straight away (the full fade repaint only runs every metre or so, which made the newest
+  // stretch of track blink in and out right at your board)
+  var sa=rb.g.attributes.shade.array,lk2=lightKey(),nt2=lk2==="night"||lk2==="blue",bw2=rb===TRK.rib[2]?0.75:1,v2=rb.k[i];
+  sa[i*3]=v2*0.05*bw2;sa[i*3+1]=v2*(nt2?0.32:0.28)*bw2;sa[i*3+2]=v2*0.05*bw2;
+  // the strip is a loop, so the newest point is always joined to the slot after it (the oldest point, or the map origin
+  // on a fresh run). Fold that slot onto the newest point with no shade, so the join never shows as a long streak.
+  var h=rb.head,oh=h*9,sh=rb.g.attributes.shade.array;for(var q2=0;q2<9;q2++)p[oh+q2]=p[o+q2];
+  rb.k[h]=0;sh[h*3]=sh[h*3+1]=sh[h*3+2]=0;var h2=(h+1)%N;sh[h2*3]=sh[h2*3+1]=sh[h2*3+2]=0;rb.g.attributes.shade.needsUpdate=true;
 }
 function trkColour(rb){
   var N=TRK.N,c=rb.g.attributes.shade.array,lk=lightKey(),night=lk==="night"||lk==="blue";
@@ -4591,7 +4613,8 @@ function setState(s){
   $("#drawer").hidden=!(s==="paused"||baseMenu);$("#results").hidden=s!=="results";
   $("#touch").hidden=!(s==="ride"&&isTouch);
   document.querySelectorAll(".topnav .tab").forEach(function(t){t.setAttribute("aria-current",(t.id==="nav-ride"&&s==="lobby")||(t.id==="nav-locker"&&s==="locker")||(t.id==="nav-news"&&s==="news")||(t.id==="nav-shop"&&(s==="shop"||s==="wish"||s==="item"))||(t.id==="nav-lead"&&s==="leaders")||(t.id==="nav-tb"&&s==="tbook"))});
-  syncScene();if(typeof fitNav==="function")fitNav();
+  syncScene();if(typeof fitNav==="function")fitNav();if(s==="lobby")setTimeout(fitLobby,30);
+  if(s!=="ride"&&s!=="paused"&&typeof GH!=="undefined"&&GH.rider){GH.rider.r.root.visible=false;GH.rider.tag.style.visibility="hidden"}
 }
 function click(){sfx("click")}
 document.addEventListener("click",function(e){if(e.target.closest("button"))click()});
@@ -4641,6 +4664,7 @@ var Cloud={on:false,user:null,name:"",busy:false,
       if(cloud.wish&&typeof cloud.wish==="object")save.wish=Object.assign({},cloud.wish,save.wish||{});
       if(typeof cloud.tb==="string"){try{var ctb=JSON.parse(cloud.tb),ltb=tbSave();Object.keys(ctb.got||{}).forEach(function(k){if(!ltb.got[k])ltb.got[k]=ctb.got[k]});Object.keys(ctb.claimed||{}).forEach(function(k){ltb.claimed[k]=1});tbBadge()}catch(e){}}if(typeof cloud.xp==="number"&&cloud.xp>(save.xp||0)){save.xp=cloud.xp;try{levelUI()}catch(e){}}
       save.best=merged;save.name=self.name;persist();flakesUI();buildLocker();
+      var crT=Date.parse(u.metadata&&u.metadata.creationTime||"")||0;if(crT&&cloud.created!==crT)self.users().doc(u.uid).set({created:crT},{merge:true}).catch(function(){});
       if(!d.exists||changed||self.pendingName){self.users().doc(u.uid).set({name:self.name,best:merged,flakes:save.flakes,owned:own,updated:Date.now()},{merge:true})}
       self.pendingName="";afterAccountChange();
     }).catch(function(){acctRender()});
@@ -4808,7 +4832,7 @@ function questEvent(kind,e){
   if(changed)persist();
 }
 function renderQuests(){
-  var ol=$("#q-list");if(!ol)return;ol.innerHTML="";
+  var ol=$("#q-list");if(!ol)return;ol.innerHTML="";setTimeout(function(){if(typeof fitLobby==="function")fitLobby()},0);
   questsToday().forEach(function(q,i){var done=q.prog>=q.goal,li=document.createElement("li");li.className="q"+(done?" done":"")+(q.claimed?" claimed":"");
     li.innerHTML='<span class="q-t"><small></small><span class="q-tx"></span></span><span class="q-r"></span><span class="q-bar"><i><b></b></i><span class="q-n"></span></span>';
     li.querySelector("small").textContent=q.sub||(i===1?"Quest":"Hard quest");li.querySelector(".q-tx").textContent=q.text;
@@ -4959,9 +4983,12 @@ $("#foot-howto").addEventListener("click",function(){openSettings("controls")});
 $("#foot-set").addEventListener("click",function(){openSettings("camera")});
 $("#nav-tb").addEventListener("click",openTb);tbBadge();
 // big tabs by default; step the size down only as far as needed so everything fits next to the Flakes button
+function fitLobby(){var c=document.querySelector(".lob-col");if(!c||state!=="lobby")return;c.classList.remove("lc1","lc2","lc3");
+  ["lc1","lc2","lc3"].forEach(function(k){if(c.scrollHeight>c.clientHeight+1)c.classList.add(k)})}
+window.addEventListener("resize",function(){fitLobby()});
 function fitNav(){var n=$("#topnav");if(!n||n.hidden||window.innerWidth<=760)return;var steps=[[27,22],[25,18],[23,14],[21,10],[19,6],[17,2]];
   for(var i=0;i<steps.length;i++){n.style.setProperty("--tf",steps[i][0]+"px");n.style.setProperty("--tg",steps[i][1]+"px");if(n.scrollWidth<=n.clientWidth+1)break}}
-window.addEventListener("resize",fitNav);try{document.fonts.ready.then(fitNav)}catch(e){}setTimeout(fitNav,1500);
+window.addEventListener("resize",fitNav);try{document.fonts.ready.then(function(){fitNav();fitLobby()})}catch(e){}setTimeout(function(){fitNav();fitLobby()},1500);
 $("#lob-crew").addEventListener("click",function(){if(state==="crews")setState("lobby");else openCrews()});
 $("#lob-set").addEventListener("click",openMenu);
 function setMute(m){AU.muted=m;applyVolumes();$("#mute-wave").style.display=m?"none":"";$("#dr-mute-t").textContent=m?"Unmute audio":"Mute audio";$("#dr-mute .wv").style.display=m?"none":"";$("#dr-mute .mx").style.display=m?"":"none"}
@@ -5548,7 +5575,7 @@ $("#nav-shop").addEventListener("click",openShop);
 /* ---------- global leaderboard page: overall (sum of park bests) and per park ---------- */
 var LDTAB="all",LDALL=null;
 function openLeaders(){setState("leaders");buildLdTabs();loadLeaders()}
-function buildLdTabs(){var t=$("#ld-tabs");t.innerHTML="";[["all","Overall"]].concat(PARKS.map(function(p){return [p.id,p.name]})).forEach(function(o){
+function buildLdTabs(){var t=$("#ld-tabs");t.innerHTML="";[["all","Overall"],["age","Account age"]].concat(PARKS.map(function(p){return [p.id,p.name]})).forEach(function(o){
   var b=document.createElement("button");b.type="button";b.setAttribute("role","tab");b.textContent=o[1];b.setAttribute("aria-selected",LDTAB===o[0]);
   b.addEventListener("click",function(){LDTAB=o[0];buildLdTabs();drawLeaders()});t.appendChild(b)})}
 function ldMsg(m){$("#ld-list").innerHTML='<li><span class="ld-msg"></span></li>';$("#ld-list .ld-msg").textContent=m}
@@ -5557,11 +5584,30 @@ function loadLeaders(){
   if(!Cloud.on){ldMsg(FIREBASE_CONFIG?"Connecting to the leaderboard… if this doesn't change, check your internet connection.":"Online leaderboards aren't set up.");if(FIREBASE_CONFIG)setTimeout(function(){if(state==="leaders"&&Cloud.on)loadLeaders()},2500);return}
   if(LDALL&&Date.now()-LDALL.at<60000){drawLeaders();return}
   ldMsg("Loading…");
-  Cloud.users().limit(500).get().then(function(q){var rows=[];q.forEach(function(d){var v=d.data()||{};rows.push({uid:d.id,name:v.name||"RIDER",best:v.best||{}})});LDALL={at:Date.now(),rows:rows};if(state==="leaders")drawLeaders()})
+  Cloud.users().limit(500).get().then(function(q){var rows=[];q.forEach(function(d){var v=d.data()||{};rows.push({uid:d.id,name:v.name||"RIDER",best:v.best||{},created:+v.created||0})});LDALL={at:Date.now(),rows:rows};if(state==="leaders")drawLeaders()})
     .catch(function(e){ldMsg("Couldn't load the leaderboard. Check the Firestore rules are published.")});
 }
+// "3 years, 2 months" / "5 months, 12 days" / "9 days" from a start date to now (calendar-accurate)
+function ageText(t){var a=new Date(t),b=new Date();if(!(t>0)||a>b)return "New";
+  var y=b.getFullYear()-a.getFullYear(),m=b.getMonth()-a.getMonth(),d=b.getDate()-a.getDate();
+  if(d<0){m--;d+=new Date(b.getFullYear(),b.getMonth(),0).getDate()}if(m<0){y--;m+=12}
+  var pl=function(n,w){return n+" "+w+(n===1?"":"s")},parts=[];
+  if(y)parts.push(pl(y,"year"));if(m)parts.push(pl(m,"month"));if(d)parts.push(pl(d,"day"));
+  return parts.length?parts.slice(0,2).join(", "):"Joined today"}
+function drawAgeBoard(){
+  var ol=$("#ld-list");$("#ld-colh").textContent="Account age";
+  var rows=LDALL.rows.filter(function(r){return r.created>0}).sort(function(a,b){return a.created-b.created||a.name.localeCompare(b.name)});
+  var me=Cloud.user&&Cloud.user.uid,myRank=-1;rows.forEach(function(r,i){if(r.uid===me)myRank=i});
+  ol.innerHTML="";if(!rows.length)ldMsg("No account dates yet. They appear here as riders log in.");
+  rows.slice(0,50).forEach(function(r,i){var li=document.createElement("li");li.className=(i<3?"g"+(i+1):"")+(r.uid===me?" me":"")+" pf-link ld-age";li.title="View profile";li.addEventListener("click",function(){openProfile(r.uid,r.name)});
+    li.innerHTML="<i></i><b></b><span><em></em><small></small></span>";li.querySelector("i").textContent=i+1;li.querySelector("b").textContent=r.name;
+    li.querySelector("em").textContent=ageText(r.created);li.querySelector("small").textContent="Joined "+new Date(r.created).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"});ol.appendChild(li)});
+  var m=$("#ld-me");m.innerHTML="";
+  if(!me){var t=document.createElement("span");t.textContent="Log in to see where your account ranks.";var bb=document.createElement("button");bb.type="button";bb.textContent="Log in / sign up";bb.addEventListener("click",openAcct);m.appendChild(t);m.appendChild(bb)}
+  else{var t2=document.createElement("span");t2.textContent=myRank>=0?"Your account is #"+(myRank+1)+" oldest of "+rows.length+". Older riders show up here after they next log in.":"Your account date shows up here after you next log in.";m.appendChild(t2)}
+}
 function drawLeaders(){
-  if(!LDALL)return;var id=LDTAB,ol=$("#ld-list");
+  if(!LDALL)return;var id=LDTAB,ol=$("#ld-list");if(id==="age"){drawAgeBoard();return}
   $("#ld-colh").textContent=id==="all"?"Total best":"Best score";
   var rows=LDALL.rows.map(function(r){var sc=id==="all"?PARKS.reduce(function(a,p){return a+(+r.best[p.id]||0)},0):(+r.best[id]||0);return {uid:r.uid,name:r.name,score:sc}}).filter(function(r){return r.score>0});
   rows.sort(function(a,b){return b.score-a.score});
@@ -6361,7 +6407,7 @@ function openProfile(uid,name){
   Promise.all([a,b]).then(function(r){if(tok!==PF.tok)return;var fs=r[0],rt=r[1];
     var kit=null;try{kit=kitClean(rt.kit||fs.kit||"")}catch(e){kit=null}
     if(rt.crew&&Cloud.rtdb)Cloud.rtdb.ref("crews/"+rt.crew+"/i/n").once("value").then(function(cs){if(tok===PF.tok&&cs.val())$("#pf-title").textContent+=" · Crew "+cs.val()}).catch(function(){});
-    pfDraw({name:fs.name||rt.n||PF.name,kit:kit,xp:typeof rt.xp==="number"?rt.xp:(typeof fs.xp==="number"?fs.xp:0),best:fs.best||{},owned:fs.owned||{},on:!!rt.on,st:rt.st,pk:rt.pk,p:rt.p},false)});
+    pfDraw({name:fs.name||rt.n||PF.name,kit:kit,xp:typeof rt.xp==="number"?rt.xp:(typeof fs.xp==="number"?fs.xp:0),best:fs.best||{},owned:fs.owned||{},on:!!rt.on,st:rt.st,pk:rt.pk,p:rt.p,crew:rt.crew||""},false)});
 }
 function pfDraw(d,me){
   var L=lvOf(d.xp||0),name=String(d.name||"RIDER").slice(0,16);
@@ -6384,6 +6430,12 @@ function pfDraw(d,me){
   if(MP.friends[uid]){
     if(d.on&&!(MP.pid&&MP.members[uid])){if(d.p)act.appendChild(frBtn("Join party",function(){MP.join(d.p);closeProfile()},"pri"));act.appendChild(frBtn("Invite to party",function(){MP.invite(uid);$("#pf-msg").className="acct-err rd-msg ok";$("#pf-msg").textContent="Invite sent."},d.p?"ghost":"pri"))}
     act.appendChild(frBtn("Gift an item",function(){openGiftTo(uid,name)},"ghost"));
+    // crew invite: friend is online, you're in a crew (and allowed to invite), they're not in one yet
+    if(CREW.id&&CREW.i&&d.crew===CREW.id){var s5=document.createElement("small");s5.className="fr-ok";s5.textContent="✓ In your crew";act.appendChild(s5)}
+    else if(CREW.id&&CREW.i&&d.on&&crCanInvite()){
+      if(d.crew){var s6=document.createElement("small");s6.className="fr-ok";s6.textContent="Already in a crew";act.appendChild(s6)}
+      else{var cib=frBtn(CRINV.sent[uid]===CREW.id?"Crew invite sent":"Invite to crew",function(){crInvite(uid,name,cib)},"ghost");if(CRINV.sent[uid]===CREW.id)cib.disabled=true;act.appendChild(cib)}
+    }
     var s3=document.createElement("small");s3.className="fr-ok";s3.textContent="✓ Friends";act.appendChild(s3);
   }else if(MP.sent[uid]){var s4=document.createElement("small");s4.className="fr-ok";s4.textContent="Request sent";act.appendChild(s4)}
   else act.appendChild(frBtn(MP.reqs[uid]?"Accept friend request":"Add friend",function(){MP.add(uid,name);setTimeout(function(){if(PF.uid===uid)pfDraw(d,false)},400)},"pri"));
@@ -6412,7 +6464,7 @@ function crToast(t){mpToast(t,[["OK",function(){}]])}
 function crewStop(){CREW.refs.forEach(function(x){x[0].off(x[1],x[2])});CREW.refs=[];CREW.id="";CREW.i=null;CREW.m={};CREW.req={};CREW.chat=[];CREW.was=false;CREW.unread=0;crBadgeUI()}
 function crOn(r,ev,fn){r.on(ev,fn,function(){});CREW.refs.push([r,ev,fn])}
 function crewBoot(){
-  if(!MP.ok())return;MP.ref("profiles/"+MP.me+"/crew").once("value").then(function(s){var id=s.val();if(id)crewListen(id);else if(save.crewReq)crWatchReq(save.crewReq)}).catch(function(){});
+  if(!MP.ok())return;crInvListen();MP.ref("profiles/"+MP.me+"/crew").once("value").then(function(s){var id=s.val();if(id)crewListen(id);else if(save.crewReq)crWatchReq(save.crewReq)}).catch(function(){});
 }
 function crWatchReq(cid){
   // you asked to join a crew: wait for a leader to let you in
@@ -6516,6 +6568,40 @@ function crJoin(c,btn){
       return MP.ref("").update(u).then(function(){CREW.tab="members";sfx("gift");crewListen(c.id)})}
     return MP.ref("crews/"+c.id+"/req/"+me).set({n:Cloud.name||"RIDER",lv:lvOf(save.xp||0).n,s:crScoreMine(),at:MP.TS()}).then(function(){save.crewReq=c.id;persist();crWatchReq(c.id);crToast("Request sent! You'll join as soon as a leader accepts.");crRender()});
   }).catch(function(e){btn.disabled=false;crToast(crErr(e))});
+}
+
+// ---------- crew invites (sent from a friend's profile) ----------
+// stored at crews/_inv/<their uid>/<crew id>, so the existing "crews" database rule covers them
+var CRINV={sent:{},ref:null,shown:{}};
+function crCanInvite(){var r=crRole(MP.me);return r==="leader"||r==="co"||(CREW.i&&CREW.i.t==="open")}
+function crInvite(uid,name,btn){
+  if(!MP.ok()||!CREW.id||!CREW.i)return;if(crCount()>=CR_MAX){crToast("Your crew is full.");return}
+  btn.disabled=true;btn.textContent="Sending…";
+  MP.ref("crews/_inv/"+uid+"/"+CREW.id).set({n:CREW.i.n,nl:CREW.i.nl,b:CREW.i.b|0,c:CREW.i.c|0,by:Cloud.name||"RIDER",u:MP.me,at:MP.TS()}).then(function(){
+    CRINV.sent[uid]=CREW.id;btn.textContent="Crew invite sent";$("#pf-msg").className="acct-err rd-msg ok";$("#pf-msg").textContent="Crew invite sent to "+name+"."}).catch(function(e){btn.disabled=false;btn.textContent="Invite to crew";crToast(crErr(e))});
+}
+function crInvListen(){
+  if(!MP.ok())return;if(CRINV.ref&&CRINV.me===MP.me)return;if(CRINV.ref){try{CRINV.ref.off()}catch(e){}}
+  var r=MP.ref("crews/_inv/"+MP.me);CRINV.ref=r;CRINV.me=MP.me;CRINV.shown={};
+  r.on("child_added",function(s){var cid=s.key,v=s.val()||{};
+    if(Date.now()-(+v.at||0)>86400000||CREW.id===cid){s.ref.remove().catch(function(){});return}
+    if(CRINV.shown[cid])return;CRINV.shown[cid]=1;sfx("gift");
+    mpToast((v.by||"A friend")+" invited you to join the crew "+(v.n||"")+".",[["Join",function(){crJoinInvite(cid,v)}],["No thanks",function(){s.ref.remove().catch(function(){})}]]);
+  },function(){});
+}
+function crJoinInvite(cid,v){
+  var me=MP.me,inv=MP.ref("crews/_inv/"+me+"/"+cid);
+  if(CREW.id){crToast("You're already in a crew. Leave it first, then ask your friend to invite you again.");return}
+  Promise.all([MP.ref("crews/"+cid+"/i").once("value"),MP.ref("crews/"+cid+"/m").once("value")]).then(function(r){
+    var i=r[0].val(),m=r[1].val()||{},n=Object.keys(m).length;
+    if(!i){inv.remove().catch(function(){});crToast("That crew doesn't exist any more.");return}
+    if(n>=CR_MAX){crToast("That crew is full.");return}
+    var sc=crScoreMine(),u={};u["crews/"+cid+"/m/"+me]={n:Cloud.name||"RIDER",r:"member",j:MP.TS(),s:sc,lv:lvOf(save.xp||0).n};
+    u["profiles/"+me+"/crew"]=cid;u["crewnames/"+i.nl+"/cnt"]=n+1;u["crews/_inv/"+me+"/"+cid]=null;
+    var tot=Object.keys(m).reduce(function(a,k){return a+(+m[k].s||0)},0);u["crewnames/"+i.nl+"/sc"]=tot+sc;
+    if(save.crewReq){u["crews/"+save.crewReq+"/req/"+me]=null;save.crewReq="";persist()}
+    return MP.ref("").update(u).then(function(){CREW.tab="members";sfx("gift");crewListen(cid);crToast("You're in! Welcome to "+(i.n||"your new crew")+".")});
+  }).catch(function(e){crToast(crErr(e))});
 }
 // ---------- in a crew ----------
 function crRenderIn(w){
